@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى بوسهه 💌 | سنة جديدة 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Amiri for elegant Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-deep: #140b18;
+      --bg-mid: #281226;
+      --bg-navy: #121629;
+      --gold: #f3c98b;
+      --gold-soft: #ffe8c2;
+      --cream: #fdf6ec;
+      --rose: #f28482;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(243, 201, 139, 0.14), transparent 40%),
+        radial-gradient(circle at 82% 28%, rgba(242, 132, 130, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(114, 61, 102, 0.25), transparent 50%),
+        linear-gradient(155deg, #121629 0%, #241022 48%, #150b18 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-amiri {
+      font-family: "Amiri", serif;
+    }
+
+    /* Soft Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 246, 236, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 201, 139, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 28px rgba(243, 201, 139, 0.32), 0 0 60px rgba(242, 132, 130, 0.14);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fff3dc 0%, #f3c98b 50%, #f5b3a7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Ambient Canvas (Snowflakes & Floating Hearts/Sparkles) */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Confetti / Sparkle Burst Canvas */
+    #burstCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Hero Envelope Curtain */
+    #envelopeCurtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(243, 201, 139, 0.16), transparent 55%),
+        linear-gradient(160deg, #0f1224 0%, #260f23 55%, #120916 100%);
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+    }
+
+    #envelopeCurtain.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrap {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Main Content Reveal */
+    #mainContent {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+    }
+
+    #mainContent.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulse ring for main CTA */
+    .pulse-ring {
+      position: relative;
+    }
+    .pulse-ring::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(243, 201, 139, 0.55);
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+
+    /* 3D Flip Cards for "ليه بحبك؟" */
+    .flip-card {
+      perspective: 1000px;
+      height: 170px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .flip-card-front {
+      background: linear-gradient(145deg, rgba(255, 246, 236, 0.09), rgba(242, 132, 130, 0.08));
+      border: 1px solid rgba(243, 201, 139, 0.28);
+    }
+    .flip-card-back {
+      background: linear-gradient(145deg, rgba(243, 201, 139, 0.2), rgba(242, 132, 130, 0.22));
+      border: 1px solid rgba(243, 201, 139, 0.55);
+      transform: rotateY(180deg);
+    }
+
+    /* Polaroid Photo Cards */
+    .polaroid {
+      background: #fdf6ec;
+      color: #2b1829;
+      padding: 12px 12px 20px;
+      border-radius: 1rem;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Floating Lantern Wish Animation */
+    .floating-lantern {
+      position: fixed;
+      z-index: 45;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatUpToSky 4.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes floatUpToSky {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+        transform: translateY(-40px) translateX(8px) scale(1);
+      }
+      50% {
+        transform: translateY(-42vh) translateX(-16px) scale(1.05);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-98vh) translateX(12px) scale(0.75);
+        opacity: 0;
+      }
+    }
+
+    /* Toast Message */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Snow & Sparkles Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+  <!-- Confetti Burst Canvas -->
+  <canvas id="burstCanvas"></canvas>
+
+  <!-- 1. HERO OPENING ENVELOPE / GIFT CURTAIN -->
+  <div id="envelopeCurtain">
+    <div class="envelope-wrap max-w-md w-full mx-4 text-center">
+      <!-- Decorative Envelope SVG -->
+      <div class="mx-auto w-36 h-28 sm:w-44 sm:h-32 mb-6 relative">
+        <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-[0_14px_30px_rgba(243,201,139,0.28)]">
+          <defs>
+            <linearGradient id="envBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fdf6ec" />
+              <stop offset="100%" stop-color="#eed6ba" />
+            </linearGradient>
+            <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7e7cf" />
+              <stop offset="100%" stop-color="#e3c196" />
+            </linearGradient>
+          </defs>
+          <!-- Envelope Base -->
+          <rect x="10" y="18" width="180" height="112" rx="14" fill="url(#envBody)" stroke="#f3c98b" stroke-width="2" />
+          <!-- Bottom folds -->
+          <path d="M12 128 L100 68 L188 128" fill="none" stroke="#d8b083" stroke-width="2" />
+          <!-- Top flap -->
+          <path d="M12 22 L100 84 L188 22 Z" fill="url(#envFlap)" stroke="#e0ba8c" stroke-width="1.5" />
+          <!-- Heart wax seal -->
+          <circle cx="100" cy="78" r="18" fill="#c94a5e" stroke="#f3c98b" stroke-width="2" />
+          <path d="M100 86 C100 86 90 79 90 73.5 C90 70.5 92.5 68.5 95 68.5 C97.2 68.5 99 69.8 100 71.5 C101 69.8 102.8 68.5 105 68.5 C107.5 68.5 110 70.5 110 73.5 C110 79 100 86 100 86 Z" fill="#fdf6ec" />
+        </svg>
+      </div>
+
+      <p class="text-xs sm:text-sm tracking-widest text-[#f3c98b] mb-2 font-semibold">
+        هدية خاصة جدًا • رأس السنة 2027
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-gold-gradient mb-3 leading-snug">
+        إلى بوسهه 💌
+      </h1>
+      <p class="text-sm sm:text-base text-[#fdf6ec]/80 mb-8 leading-relaxed px-2">
+        في ظرف صغير شايللك فيه شوية دفا وكلام من القلب...
+        <br />
+        افتحي هديتك بمناسبة السنة الجديدة ✨
+      </p>
+
+      <button
+        id="openGiftBtn"
+        class="pulse-ring inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-l from-[#f3c98b] via-[#f5c094] to-[#f28482] text-[#241022] font-bold text-base sm:text-lg shadow-xl hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+      >
+        <span>افتحي هديتك</span>
+        <span>✨</span>
+      </button>
+
+      <p class="mt-6 text-xs text-[#fdf6ec]/50">
+        معمولة بحب من ديشاااا ❤️
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN WEBPAGE CONTENT -->
+  <main id="mainContent" class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+
+    <!-- Top Floating Bar: Greeting & Ambient Toggle -->
+    <header class="flex items-center justify-between gap-3 mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-[#ffe8c2]">
+        <span>❄️</span>
+        <span>سنة جديدة سعيدة علينا</span>
+      </div>
+
+      <button
+        id="snowToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-[#fdf6ec]/90 hover:border-[#f3c98b]/60 transition cursor-pointer"
+        title="تغيير كثافة الثلج واللمعان"
+      >
+        <span id="snowToggleIcon">✨</span>
+        <span id="snowToggleText">أجواء: هادية</span>
+      </button>
+    </header>
+
+    <!-- Hero Title -->
+    <section class="text-center mb-12 sm:mb-14">
+      <p class="text-xs sm:text-sm text-[#f3c98b] font-semibold mb-2">
+        من ديشاااا إلى بوسهه
+      </p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-gold-gradient leading-tight mb-4">
+        أهلاً بـ 2027 وأنتي معايا ❤️
+      </h2>
+      <p class="font-amiri text-xl sm:text-2xl text-[#fdf6ec]/85 max-w-xl mx-auto leading-relaxed">
+        "كل سنة وأنتي أحلى بداية، وأدفى ضحكة، وأجمل صدفة في عمري."
+      </p>
+    </section>
+
+    <!-- 2. LIVE NEW YEAR 2027 COUNTDOWN -->
+    <section class="glass-card gold-glow rounded-3xl p-6 sm:p-8 mb-10 sm:mb-12 text-center">
+      <div class="flex items-center justify-center gap-2 text-[#f3c98b] text-xs sm:text-sm font-semibold mb-5">
+        <span>⏳</span>
+        <span id="countdownLabel">العدّاد لأول ثانية في 2027</span>
+      </div>
+
+      <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="rounded-2xl bg-[#140b18]/50 border border-[#f3c98b]/20 py-3 sm:py-5 px-2">
+          <div id="cdDays" class="text-2xl sm:text-4xl font-extrabold text-[#ffe8c2]">00</div>
+          <div class="text-[11px] sm:text-sm text-[#fdf6ec]/70 mt-1">يوم</div>
+        </div>
+        <div class="rounded-2xl bg-[#140b18]/50 border border-[#f3c98b]/20 py-3 sm:py-5 px-2">
+          <div id="cdHours" class="text-2xl sm:text-4xl font-extrabold text-[#ffe8c2]">00</div>
+          <div class="text-[11px] sm:text-sm text-[#fdf6ec]/70 mt-1">ساعة</div>
+        </div>
+        <div class="rounded-2xl bg-[#140b18]/50 border border-[#f3c98b]/20 py-3 sm:py-5 px-2">
+          <div id="cdMinutes" class="text-2xl sm:text-4xl font-extrabold text-[#ffe8c2]">00</div>
+          <div class="text-[11px] sm:text-sm text-[#fdf6ec]/70 mt-1">دقيقة</div>
+        </div>
+        <div class="rounded-2xl bg-[#140b18]/50 border border-[#f3c98b]/20 py-3 sm:py-5 px-2">
+          <div id="cdSeconds" class="text-2xl sm:text-4xl font-extrabold text-[#f28482]">00</div>
+          <div class="text-[11px] sm:text-sm text-[#fdf6ec]/70 mt-1">ثانية</div>
+        </div>
+      </div>
+
+      <!-- Celebration Message shown when countdown reaches 0 -->
+      <div id="celebrationMessage" class="hidden py-4">
+        <p class="text-2xl sm:text-3xl font-extrabold text-gold-gradient mb-2">
+          كل سنة وأنتي طيبة يا أحلى بداية في 2027! ✨
+        </p>
+        <p class="text-sm sm:text-base text-[#fdf6ec]/80">
+          يارب السنة دي تبقى مليانة خير وضحك وتحققلك كل اللي نفسك فيه وأنا جنبك ❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. ROMANTIC MESSAGE CARD -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 mb-10 sm:mb-12 relative overflow-hidden">
+      <div class="absolute -top-10 -left-10 w-36 h-36 rounded-full bg-[#f3c98b]/10 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-10 -right-10 w-40 h-40 rounded-full bg-[#f28482]/10 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 text-[#f3c98b] text-xs sm:text-sm font-semibold mb-4">
+          <span>💌</span>
+          <span>رسالة من القلب</span>
+        </div>
+
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#ffe8c2] mb-5">
+          بوسهه، يا أحلى حاجة حصلتلي...
+        </h3>
+
+        <div class="font-amiri text-xl sm:text-2xl leading-[2] text-[#fdf6ec]/92 space-y-4">
+          <p>
+            مع كل سنة بتخلص وسنة جديدة بتبدأ، أول حد بيجي في بالي وأنا بشكر ربنا على نعمه هو أنتي.
+            وجودك في حياتي بيفرّق في كل تفصيلة صغيرة، وضحكتك بتهوّن عليا أي تعب في الدنيا.
+          </p>
+          <p>
+            مش عايز في 2027 غير إنك تفضلي بخير، ومبسوطة، ومرتاحة البال، وإننا نكمل نعمل ذكريات
+            تتحكي وتفضل تدفّينا مهما الدنيا بردت.
+          </p>
+          <p>
+            شكرًا إنك دايمًا سند، وإنك بتفهميني من غير ما أتكلم، وإنك بتحوّلي أي يوم عادي ليوم يستاهل
+            يتفتكر. أنتي مش بس أحلى حاجة في السنة اللي فاتت... أنتي السبب اللي مخليني متحمس لكل سنيني الجاية.
+          </p>
+          <p>
+            بوعدك إني هفضل دايمًا جنبك في الحلوة قبل الصعبة، وأهون عليكي أي حاجة، وأفضل أحاول أسعدك
+            زي ما وجودك بيسعدني كل يوم. كل سنة وأنتي حبيبتي، وضحكتي، وأمان قلبي يا بوسهه.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#f3c98b]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-base sm:text-lg font-bold text-gold-gradient">
+            من ديشاااا، اللي بيحبك دايمًا ❤️
+          </p>
+          <span class="text-xs text-[#fdf6ec]/60">
+            رأس السنة 2027 • بكل حب
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. "ليه بحبك؟" INTERACTIVE FLIP CARDS -->
+    <section class="mb-12 sm:mb-14">
+      <div class="text-center mb-7">
+        <p class="text-xs sm:text-sm text-[#f3c98b] font-semibold mb-1">دوسي على كل كارت</p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#ffe8c2]">
+          ليه بحبك؟ 🤍
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Card 1 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="سبب 1">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-3xl mb-2">✨</span>
+              <p class="font-bold text-[#ffe8c2]">السبب الأول</p>
+              <span class="text-xs text-[#fdf6ec]/60 mt-1">المسي الكارت</span>
+            </div>
+            <div class="flip-card-back">
+              <p class="font-bold text-[#fff3dc] text-base leading-relaxed">
+                علشان ضحكتك لوحدها قادرة تغيّر مود يومي كله في ثانية.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="سبب 2">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-3xl mb-2">☕</span>
+              <p class="font-bold text-[#ffe8c2]">السبب التاني</p>
+              <span class="text-xs text-[#fdf6ec]/60 mt-1">المسي الكارت</span>
+            </div>
+            <div class="flip-card-back">
+              <p class="font-bold text-[#fff3dc] text-base leading-relaxed">
+                علشان وجودك فيه أمان ودفا زي أول كوباية سخنة في عز البرد.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="سبب 3">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-3xl mb-2">🌸</span>
+              <p class="font-bold text-[#ffe8c2]">السبب التالت</p>
+              <span class="text-xs text-[#fdf6ec]/60 mt-1">المسي الكارت</span>
+            </div>
+            <div class="flip-card-back">
+              <p class="font-bold text-[#fff3dc] text-base leading-relaxed">
+                علشان تفاصيلك الصغيرة وطريقتك الحلوة واللمضة في الكلام مبتتكررش 😅
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="سبب 4">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-3xl mb-2">🌙</span>
+              <p class="font-bold text-[#ffe8c2]">السبب الرابع</p>
+              <span class="text-xs text-[#fdf6ec]/60 mt-1">المسي الكارت</span>
+            </div>
+            <div class="flip-card-back">
+              <p class="font-bold text-[#fff3dc] text-base leading-relaxed">
+                علشان بتفهميني من غير ما أحتاج أشرح كتير.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="سبب 5">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-3xl mb-2">💫</span>
+              <p class="font-bold text-[#ffe8c2]">السبب الخامس</p>
+              <span class="text-xs text-[#fdf6ec]/60 mt-1">المسي الكارت</span>
+            </div>
+            <div class="flip-card-back">
+              <p class="font-bold text-[#fff3dc] text-base leading-relaxed">
+                علشان كل مكان ووقت بيبقى أحلى لما أنتي تكوني فيه.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="سبب 6">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-3xl mb-2">❤️</span>
+              <p class="font-bold text-[#ffe8c2]">السبب السادس</p>
+              <span class="text-xs text-[#fdf6ec]/60 mt-1">المسي الكارت</span>
+            </div>
+            <div class="flip-card-back">
+              <p class="font-bold text-[#fff3dc] text-base leading-relaxed">
+                علشان ببساطة... أنتي بوسهه، ومفيش زيّك في الدنيا كلها.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. "ذكرياتنا / صورنا" POLAROID GALLERY WITH LOCAL UPLOAD PREVIEW -->
+    <section class="mb-12 sm:mb-14">
+      <div class="text-center mb-7">
+        <p class="text-xs sm:text-sm text-[#f3c98b] font-semibold mb-1">
+          تقدري تضغطي على أي برواز وتضيفي صورة من جهازك
+        </p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#ffe8c2]">
+          ذكرياتنا الحلوة 📸
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 px-2 sm:px-0">
+        <!-- Polaroid 1 -->
+        <div class="polaroid -rotate-2">
+          <label class="block cursor-pointer group">
+            <input type="file" accept="image/*" class="hidden photo-input" data-target="photo1" />
+            <div class="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#2c152a] via-[#4a2038] to-[#f28482]/70 flex flex-col items-center justify-center text-[#fdf6ec] relative">
+              <img id="photo1" alt="ذكرى 1" class="hidden w-full h-full object-cover" />
+              <div class="placeholder-content text-center p-4 transition-transform group-hover:scale-105">
+                <span class="text-3xl block mb-2">🌹</span>
+                <span class="text-xs font-semibold opacity-90">اضغطي لإضافة صورة</span>
+              </div>
+            </div>
+          </label>
+          <p class="font-amiri text-lg font-bold text-center mt-3 text-[#2b1829]">
+            أول ضحكة من القلب ❤️
+          </p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid sm:translate-y-2 rotate-1">
+          <label class="block cursor-pointer group">
+            <input type="file" accept="image/*" class="hidden photo-input" data-target="photo2" />
+            <div class="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#141a33] via-[#2e1b3b] to-[#f3c98b]/70 flex flex-col items-center justify-center text-[#fdf6ec] relative">
+              <img id="photo2" alt="ذكرى 2" class="hidden w-full h-full object-cover" />
+              <div class="placeholder-content text-center p-4 transition-transform group-hover:scale-105">
+                <span class="text-3xl block mb-2">☕</span>
+                <span class="text-xs font-semibold opacity-90">اضغطي لإضافة صورة</span>
+              </div>
+            </div>
+          </label>
+          <p class="font-amiri text-lg font-bold text-center mt-3 text-[#2b1829]">
+            خروجة الدفا والشتا ✨
+          </p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid -rotate-1">
+          <label class="block cursor-pointer group">
+            <input type="file" accept="image/*" class="hidden photo-input" data-target="photo3" />
+            <div class="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#2a1226] via-[#5a263e] to-[#f5b3a7]/80 flex flex-col items-center justify-center text-[#fdf6ec] relative">
+              <img id="photo3" alt="ذكرى 3" class="hidden w-full h-full object-cover" />
+              <div class="placeholder-content text-center p-4 transition-transform group-hover:scale-105">
+                <span class="text-3xl block mb-2">🎆</span>
+                <span class="text-xs font-semibold opacity-90">اضغطي لإضافة صورة</span>
+              </div>
+            </div>
+          </label>
+          <p class="font-amiri text-lg font-bold text-center mt-3 text-[#2b1829]">
+            بداية سنة جديدة سوا 🥂
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. "أمنيتك للسنة الجديدة" INTERACTIVE WISH BOX -->
+    <section class="glass-card rounded-3xl p-6 sm:p-9 mb-10">
+      <div class="text-center mb-6">
+        <span class="text-3xl inline-block mb-2">🏮</span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#ffe8c2] mb-2">
+          أمنيتك للسنة الجديدة 2027
+        </h3>
+        <p class="text-sm text-[#fdf6ec]/75">
+          اكتبي أمنية واحدة نفسك تتحقق في السنة الجديدة، وابعتيها للسما كفانوس مضيء.
+        </p>
+      </div>
+
+      <form id="wishForm" class="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
+        <input
+          id="wishInput"
+          type="text"
+          maxlength="120"
+          placeholder="اكتبي أمنيتك هنا يا بوسهه..."
+          class="flex-1 px-5 py-3.5 rounded-2xl bg-[#140b18]/60 border border-[#f3c98b]/30 text-[#fdf6ec] placeholder-[#fdf6ec]/45 focus:outline-none focus:border-[#f3c98b] text-sm sm:text-base"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3.5 rounded-2xl bg-gradient-to-l from-[#f3c98b] to-[#f28482] text-[#241022] font-bold text-sm sm:text-base hover:scale-[1.03] active:scale-95 transition-transform whitespace-nowrap cursor-pointer shadow-lg"
+        >
+          ابعتي الأمنية للسما ✨
+        </button>
+      </form>
+
+      <!-- Saved Wishes List -->
+      <div id="wishesContainer" class="mt-7 max-w-2xl mx-auto hidden">
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-xs sm:text-sm font-semibold text-[#f3c98b]">
+            أمنياتك المحفوظة لـ 2027 💫
+          </p>
+          <button
+            id="clearWishesBtn"
+            type="button"
+            class="text-xs text-[#fdf6ec]/50 hover:text-[#f28482] transition cursor-pointer"
+          >
+            مسح الكل
+          </button>
+        </div>
+        <ul id="wishesList" class="space-y-2.5"></ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs sm:text-sm text-[#fdf6ec]/60 pt-4">
+      <p>
+        كل سنة وأنتي طيبة يا <span class="text-[#f3c98b] font-semibold">بوسهه</span> • بكل الحب من <span class="text-[#f3c98b] font-semibold">ديشاااا</span> ❤️
+      </p>
+    </footer>
+  </main>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div id="toast" class="px-5 py-3 rounded-full glass-card text-sm font-semibold text-[#ffe8c2] border-[#f3c98b]/40"></div>
+
+  <script>
+    (function () {
+      // Utility: Show Toast Notification (never use alert)
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2800);
+      }
+
+      // ---------------------------------------------------------
+      // 1. Ambient Canvas (Falling Snowflakes & Floating Sparkles)
+      // ---------------------------------------------------------
+      const ambientCanvas = document.getElementById("ambientCanvas");
+      const aCtx = ambientCanvas.getContext("2d");
+      let snowMode = 1; // 0: calm, 1: normal, 2: magical heavy
+      let particles = [];
+
+      function resizeCanvas(canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createAmbientParticles() {
+        const count = snowMode === 0 ? 22 : snowMode === 1 ? 48 : 85;
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const isHeart = i % 9 === 0;
+          const isGold = i % 3 === 0;
+          particles.push({
+            x: Math.random() * ambientCanvas.width,
+            y: Math.random() * ambientCanvas.height,
+            r: Math.random() * 2.8 + 1.1,
+            vy: Math.random() * 0.75 + 0.35,
+            vx: (Math.random() - 0.5) * 0.45,
+            alpha: Math.random() * 0.55 + 0.25,
+            type: isHeart ? "heart" : isGold ? "gold" : "snow",
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawAmbient() {
+        aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+        particles.forEach((p) => {
+          p.phase += 0.015;
+          p.y += p.type === "heart" ? -p.vy * 0.65 : p.vy;
+          p.x += p.vx + Math.sin(p.phase) * 0.3;
+
+          if (p.type === "heart" && p.y < -15) {
+            p.y = ambientCanvas.height + 15;
+            p.x = Math.random() * ambientCanvas.width;
+          } else if (p.type !== "heart" && p.y > ambientCanvas.height + 15) {
+            p.y = -15;
+            p.x = Math.random() * ambientCanvas.width;
+          }
+
+          if (p.x > ambientCanvas.width + 10) p.x = -10;
+          if (p.x < -10) p.x = ambientCanvas.width + 10;
+
+          aCtx.save();
+          aCtx.globalAlpha = p.alpha;
+          if (p.type === "heart") {
+            aCtx.fillStyle = "#f28482";
+            aCtx.font = "12px serif";
+            aCtx.fillText("♥", p.x, p.y);
+          } else if (p.type === "gold") {
+            aCtx.fillStyle = "#f3c98b";
+            aCtx.beginPath();
+            aCtx.arc(p.x, p.y, p.r * 0.9, 0, Math.PI * 2);
+            aCtx.fill();
+          } else {
+            aCtx.fillStyle = "#fdf6ec";
+            aCtx.beginPath();
+            aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            aCtx.fill();
+          }
+          aCtx.restore();
+        });
+        requestAnimationFrame(drawAmbient);
+      }
+
+      // Toggle ambient intensity
+      const snowToggleBtn = document.getElementById("snowToggleBtn");
+      const snowToggleText = document.getElementById("snowToggleText");
+      const snowToggleIcon = document.getElementById("snowToggleIcon");
+      snowToggleBtn.addEventListener("click", () => {
+        snowMode = (snowMode + 1) % 3;
+        createAmbientParticles();
+        if (snowMode === 0) {
+          snowToggleText.textContent = "أجواء: ناعمة جدًا";
+          snowToggleIcon.textContent = "🌙";
+        } else if (snowMode === 1) {
+          snowToggleText.textContent = "أجواء: هادية";
+          snowToggleIcon.textContent = "✨";
+        } else {
+          snowToggleText.textContent = "أجواء: ثلج ولمعان";
+          snowToggleIcon.textContent = "❄️";
+        }
+      });
+
+      // ---------------------------------------------------------
+      // 2. Confetti / Sparkle Burst Canvas
+      // ---------------------------------------------------------
+      const burstCanvas = document.getElementById("burstCanvas");
+      const bCtx = burstCanvas.getContext("2d");
+      let bursts = [];
+
+      function triggerBurst(x, y, count = 65) {
+        const colors = ["#f3c98b", "#fdf6ec", "#f28482", "#ffe8c2", "#f7b2ad"];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6 + 2.5;
+          bursts.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            size: Math.random() * 5 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            gravity: 0.12
+          });
+        }
+      }
+
+      function drawBursts() {
+        bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= 0.014;
+          if (p.alpha <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          bCtx.save();
+          bCtx.globalAlpha = p.alpha;
+          bCtx.fillStyle = p.color;
+          bCtx.beginPath();
+          bCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          bCtx.fill();
+          bCtx.restore();
+        }
+        requestAnimationFrame(drawBursts);
+      }
+
+      // ---------------------------------------------------------
+      // 3. Open Gift Envelope Curtain
+      // ---------------------------------------------------------
+      const openGiftBtn = document.getElementById("openGiftBtn");
+      const envelopeCurtain = document.getElementById("envelopeCurtain");
+      const mainContent = document.getElementById("mainContent");
+
+      openGiftBtn.addEventListener("click", () => {
+        triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 90);
+        envelopeCurtain.classList.add("opened");
+        mainContent.classList.add("visible");
+        setTimeout(() => {
+          showToast("كل سنة وأنتي طيبة يا بوسهه ❤️");
+        }, 700);
+      });
+
+      // ---------------------------------------------------------
+      // 4. Live New Year 2027 Countdown
+      // ---------------------------------------------------------
+      const targetTime = new Date("2027-01-01T00:00:00").getTime();
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+      const countdownGrid = document.getElementById("countdownGrid");
+      const countdownLabel = document.getElementById("countdownLabel");
+      const celebrationMessage = document.getElementById("celebrationMessage");
+
+      function pad(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          countdownGrid.classList.add("hidden");
+          countdownLabel.textContent = "أهلاً بسنة 2027 ✨";
+          celebrationMessage.classList.remove("hidden");
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = pad(days);
+        cdHours.textContent = pad(hours);
+        cdMinutes.textContent = pad(minutes);
+        cdSeconds.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ---------------------------------------------------------
+      // 5. Flip Cards ("ليه بحبك؟")
+      // ---------------------------------------------------------
+      document.querySelectorAll(".flip-card").forEach((card) => {
+        const toggleFlip = () => card.classList.toggle("is-flipped");
+        card.addEventListener("click", toggleFlip);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 6. Polaroid Local Photo Preview Upload
+      // ---------------------------------------------------------
+      document.querySelectorAll(".photo-input").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const imgId = input.getAttribute("data-target");
+          const imgEl = document.getElementById(imgId);
+          const placeholder = imgEl.parentElement.querySelector(".placeholder-content");
+
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            imgEl.src = ev.target.result;
+            imgEl.classList.remove("hidden");
+            if (placeholder) placeholder.classList.add("hidden");
+            showToast("الصورة اتحطت في البرواز بنجاح ✨");
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 7. Interactive Wish Box with Floating Sky Lantern
+      // ---------------------------------------------------------
+      const WISH_STORAGE_KEY = "bossehhh_2027_wishes";
+      const wishForm = document.getElementById("wishForm");
+      const wishInput = document.getElementById("wishInput");
+      const wishesContainer = document.getElementById("wishesContainer");
+      const wishesList = document.getElementById("wishesList");
+      const clearWishesBtn = document.getElementById("clearWishesBtn");
+
+      function loadWishes() {
+        try {
+          return JSON.parse(localStorage.getItem(WISH_STORAGE_KEY)) || [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveWishes(wishes) {
+        try {
+          localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes));
+        } catch {
+          // Ignore storage errors gracefully
+        }
+      }
+
+      function renderWishes() {
+        const wishes = loadWishes();
+        if (wishes.length === 0) {
+          wishesContainer.classList.add("hidden");
+          return;
+        }
+        wishesContainer.classList.remove("hidden");
+        wishesList.innerHTML = "";
+        wishes.slice().reverse().forEach((w) => {
+          const li = document.createElement("li");
+          li.className = "flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#140b18]/55 border border-[#f3c98b]/20 text-sm text-[#fdf6ec]/90";
+          const textSpan = document.createElement("span");
+          textSpan.textContent = "🏮 " + w.text;
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "text-[11px] text-[#f3c98b]/75 whitespace-nowrap";
+          dateSpan.textContent = w.time;
+          li.appendChild(textSpan);
+          li.appendChild(dateSpan);
+          wishesList.appendChild(li);
+        });
+      }
+
+      function launchLantern(text) {
+        const lantern = document.createElement("div");
+        lantern.className = "floating-lantern";
+        const randomLeft = Math.min(Math.max(15 + Math.random() * 70, 15), 85);
+        lantern.style.left = randomLeft + "vw";
+        lantern.style.bottom = "12vh";
+
+        const badge = document.createElement("div");
+        badge.className = "px-4 py-2 rounded-2xl bg-gradient-to-t from-[#f28482]/90 via-[#f3c98b]/95 to-[#fff3dc] text-[#241022] text-xs font-bold shadow-[0_0_25px_rgba(243,201,139,0.75)] max-w-[180px] text-center truncate";
+        badge.textContent = text;
+
+        const icon = document.createElement("div");
+        icon.className = "text-3xl mt-1 drop-shadow-[0_0_12px_rgba(243,201,139,0.9)]";
+        icon.textContent = "🏮";
+
+        lantern.appendChild(badge);
+        lantern.appendChild(icon);
+        document.body.appendChild(lantern);
+
+        setTimeout(() => {
+          lantern.remove();
+        }, 4700);
+      }
+
+      wishForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = wishInput.value.trim();
+        if (!text) {
+          showToast("اكتبي أمنيتك الأول يا بوسهه ✨");
+          return;
+        }
+        const wishes = loadWishes();
+        const timeStr = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+        wishes.push({ text, time: timeStr });
+        saveWishes(wishes);
+        renderWishes();
+        launchLantern(text);
+        triggerBurst(window.innerWidth / 2, window.innerHeight * 0.72, 35);
+        wishInput.value = "";
+        showToast("أمنيتك طلعت للسما... يارب تتحققلك ✨");
+      });
+
+      clearWishesBtn.addEventListener("click", () => {
+        saveWishes([]);
+        renderWishes();
+        showToast("اتمسحت الأمنيات المحفوظة");
+      });
+
+      // ---------------------------------------------------------
+      // Initialize on Load & Handle Resize
+      // ---------------------------------------------------------
+      window.addEventListener("resize", () => {
+        resizeCanvas(ambientCanvas);
+        resizeCanvas(burstCanvas);
+        createAmbientParticles();
+      });
+
+      window.onload = function () {
+        resizeCanvas(ambientCanvas);
+        resizeCanvas(burstCanvas);
+        createAmbientParticles();
+        drawAmbient();
+        drawBursts();
+        renderWishes();
+      };
+    })();
+  </script>
+</body>
+</html>
